@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload File - Medical Blockchain System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="form-body">
+    <div class="form-container">
+        <div class="form-card">
+            <h2>Upload Medical File</h2>
+            <p class="subtitle">Add file to blockchain</p>
+
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" class="file-input" required>
+                <button class="btn" type="submit">Upload</button>
+            </form>
+
+            <p class="footer-text">Secure Blockchain Storage</p>
+        </div>
+    </div>
+</body>
+</html>

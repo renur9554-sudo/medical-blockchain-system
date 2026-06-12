@@ -1,0 +1,45 @@
+<body>
+    <div class="container">
+        <h1>Blockchain Medical Image Verification</h1>
+        <p>Welcome, {{ user }} | <a href="{{ url_for('logout') }}">Logout</a></p>
+
+        <form id="uploadForm" enctype="multipart/form-data">
+            <label>Upload Medical Image:</label>
+            <input type="file" name="file" required>
+            <button type="button" onclick="uploadImage()">Upload & Add to Blockchain</button>
+        </form>
+
+        <form id="verifyForm" enctype="multipart/form-data">
+            <label>Verify Medical Image:</label>
+            <input type="file" name="file" required>
+            <button type="button" onclick="verifyImage()">Check Authenticity</button>
+        </form>
+
+        <button onclick="checkChain()">Check Blockchain Integrity</button>
+
+        <h2>Result:</h2>
+        <pre id="result"></pre>
+    </div>
+
+    <script>
+        async function uploadImage() {
+            let formData = new FormData(document.getElementById("uploadForm"));
+            let res = await fetch("/upload", { method: "POST", body: formData });
+            let data = await res.json();
+            document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+        }
+
+        async function verifyImage() {
+            let formData = new FormData(document.getElementById("verifyForm"));
+            let res = await fetch("/verify", { method: "POST", body: formData });
+            let data = await res.json();
+            document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+        }
+
+        async function checkChain() {
+            let res = await fetch("/api/check-chain");
+            let data = await res.json();
+            document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>

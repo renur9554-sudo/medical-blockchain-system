@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Medical Blockchain System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Blockchain System</h2>
+        <ul>
+            <li><a href="/dashboard">🏠 Dashboard</a></li>
+            <li><a href="/upload">⬆ Upload</a></li>
+            <li><a href="/verify">✔ Verify</a></li>
+            <li><a href="/records">📑 Records</a></li>
+            <li><a href="/logout">🚪 Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h1>Blockchain Dashboard</h1>
+        <p>Welcome, <strong>{{ user }}</strong></p>
+
+        <div class="card">
+            <h2>Records</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Index</th>
+                        <th>File</th>
+                        <th>Hash</th>
+                        <th>Previous Hash</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for block in data %}
+                    <tr>
+                        <td>{{ block.index }}</td>
+                        <td>{{ block.file }}</td>
+                        <td>{{ block.hash }}</td>
+                        <td>{{ block.previous_hash }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

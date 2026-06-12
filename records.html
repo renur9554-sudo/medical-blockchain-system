@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="main-content">
+    <h1>Blockchain Records</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Index</th>
+                <th>File</th>
+                <th>Hash</th>
+                <th>Previous Hash</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for block in data %}
+            <tr>
+                <td>{{ block.index }}</td>
+                <td>{{ block.file }}</td>
+                <td>{{ block.hash }}</td>
+                <td>{{ block.previous_hash }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

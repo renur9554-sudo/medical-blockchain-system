@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Result - Medical Blockchain System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="form-body">
+    <div class="form-container">
+        <div class="form-card">
+            <h2>{{ result }}</h2>
+
+            <p><strong>File:</strong> {{ file }}</p>
+            <p><strong>Hash:</strong> {{ hash }}</p>
+
+            <a href="/dashboard" class="btn">⬅ Back to Dashboard</a>
+
+            <p class="footer-text">Medical Blockchain System</p>
+        </div>
+    </div>
+</body>
+</html>
